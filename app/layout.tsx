@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Poppins } from "next/font/google";
-import { contact, site } from "@/lib/site";
+import { aggregateRatingSchema, reviewSchema } from "@/lib/reviews";
+import { artist, contact, site } from "@/lib/site";
 import "./globals.css";
 
 // Poppins is a static family, so the weights actually used are listed
@@ -55,20 +56,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: "Bridal Services in Chennai | Shaarmika's Bridal Studio",
     description,
-    images: [
-      {
-        url: "/img/hero-bridal-makeup-artist-chennai.jpg",
-        width: 912,
-        height: 1368,
-        alt: "Bride styled by Shaarmika's Bridal Studio, Chennai",
-      },
-    ],
+    // og:image comes from app/opengraph-image.tsx — a 1200x630 card. Setting
+    // `images` here would override it with the portrait hero again.
   },
   twitter: {
     card: "summary_large_image",
     title: "Bridal Services in Chennai | Shaarmika's Bridal Studio",
     description,
-    images: ["/img/hero-bridal-makeup-artist-chennai.jpg"],
   },
   robots: {
     index: true,
@@ -106,20 +100,52 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 /* ------------------------------------------------------------------ */
 
 function structuredData() {
-  const { address, geo, phones, social } = contact;
+  const { address, geo, phones, whatsapp, social } = contact;
+  const businessId = `${site.url}/#business`;
 
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["BeautySalon", "LocalBusiness"],
-        "@id": `${site.url}/#business`,
+        "@type": ["BeautySalon", "HealthAndBeautyBusiness", "LocalBusiness"],
+        "@id": businessId,
         name: site.name,
+        alternateName: site.legalName,
         legalName: site.legalName,
         description,
+        slogan: site.tagline,
         url: site.url,
-        image: `${site.url}/img/hero-bridal-makeup-artist-chennai.jpg`,
+        image: [
+          `${site.url}/img/hero-bridal-makeup-artist-chennai.jpg`,
+          `${site.url}/img/bridal-hairstyling-braid.jpg`,
+          `${site.url}/img/saree-draping-kanjivaram.jpg`,
+        ],
+        logo: {
+          "@type": "ImageObject",
+          "@id": `${site.url}/#logo`,
+          url: `${site.url}/img/logo-full.png`,
+          caption: site.name,
+        },
         telephone: phones.map((p) => p.tel),
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            contactType: "reservations",
+            telephone: phones[0].tel,
+            availableLanguage: ["Tamil", "English"],
+            areaServed: "IN",
+          },
+          {
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            url: `https://wa.me/${whatsapp}`,
+            availableLanguage: ["Tamil", "English"],
+          },
+        ],
+        founder: { "@id": `${site.url}/#artist` },
+        employee: { "@id": `${site.url}/#artist` },
+        knowsLanguage: ["ta", "en-IN"],
+        paymentAccepted: "Cash, UPI, Bank transfer",
         priceRange: "₹₹",
         currenciesAccepted: "INR",
         address: {
@@ -131,6 +157,7 @@ function structuredData() {
           addressCountry: address.country,
         },
         geo: { "@type": "GeoCoordinates", latitude: geo.lat, longitude: geo.lng },
+        hasMap: social.google,
         openingHoursSpecification: [
           {
             "@type": "OpeningHoursSpecification",
@@ -158,6 +185,8 @@ function structuredData() {
           offer("Party, Baby Shower & Function Makeup"),
           offer("Pre-Bridal, Groom & Family Makeover"),
         ],
+        aggregateRating: aggregateRatingSchema(),
+        review: reviewSchema(businessId),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Bridal Packages",
@@ -169,12 +198,41 @@ function structuredData() {
         },
       },
       {
+        "@type": "Person",
+        "@id": `${site.url}/#artist`,
+        name: artist.name,
+        jobTitle: artist.role,
+        description: `${artist.credential} with ${artist.experience} of experience in bridal makeup, hairstyling and draping in Chennai.`,
+        worksFor: { "@id": businessId },
+        knowsAbout: [
+          "Bridal makeup",
+          "HD and airbrush makeup",
+          "Jadai alangaram",
+          "South Indian bridal hairstyling",
+          "Kanjivaram saree draping",
+          "Madisar draping",
+        ],
+        url: `${site.url}/about`,
+      },
+      {
         "@type": "WebSite",
         "@id": `${site.url}/#website`,
         url: site.url,
         name: site.name,
+        description,
         inLanguage: "en-IN",
-        publisher: { "@id": `${site.url}/#business` },
+        publisher: { "@id": businessId },
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${site.url}/#webpage`,
+        url: site.url,
+        name: "Bridal Services in Chennai | Shaarmika's Bridal Studio",
+        description,
+        isPartOf: { "@id": `${site.url}/#website` },
+        about: { "@id": businessId },
+        primaryImageOfPage: `${site.url}/img/hero-bridal-makeup-artist-chennai.jpg`,
+        inLanguage: "en-IN",
       },
     ],
   };

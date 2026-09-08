@@ -121,7 +121,7 @@ export default function Hero() {
           <figure className="hero-shot hero-shot--b">
             <Image
               src="/img/hero-traditional-bridal-look.jpg"
-              alt="Traditional South Indian bride in maroon silk with temple jewellery styled in Kundrathur, Chennai"
+              alt="Bride in a magenta silk saree with a navy peacock border and layered Lakshmi temple jewellery, styled in Kundrathur, Chennai"
               width={853}
               height={1280}
               priority

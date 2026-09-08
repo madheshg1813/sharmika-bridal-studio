@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     url: `${site.url}/about`,
     title: `About ${artist.name} — Bridal Makeup Artist, Chennai`,
     description,
-    images: [{ url: "/img/saree-draping-kanjivaram.jpg", width: 853, height: 1280 }],
+    // og:image is the generated card in ./opengraph-image.tsx.
   },
 };
 

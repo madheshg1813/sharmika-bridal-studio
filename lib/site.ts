@@ -176,7 +176,7 @@ export const services: Service[] = [
       "Facials, de-tan, threading and lash work in the weeks before, plus groom grooming and mother-of-the-bride makeup on the day — one team handling the whole family.",
     tags: ["Pre-bridal facial", "De-tan", "Groom makeover", "Family makeup"],
     image: "/img/groom-family-makeover.jpg",
-    alt: "Family and groom makeover session by Shaarmika's Bridal Studio bridal makeup team in Chennai",
+    alt: "Mother-of-the-bride look in a magenta silk saree with layered gold temple jewellery, done at home in Chennai",
   },
 ];
 
@@ -292,21 +292,21 @@ export const packages: Pkg[] = [
 /* Portfolio                                                           */
 /* ------------------------------------------------------------------ */
 
-export type Shot = { src: string; alt: string; caption: string; w: number; h: number };
+export type Shot = { src: string; caption: string; w: number; h: number };
 
 export const portfolio: Shot[] = [
-  { src: "/img/hero-traditional-bridal-look.jpg", alt: "Traditional South Indian bride in maroon silk saree with temple jewellery and HD makeup", caption: "Muhurtham · Kundrathur", w: 853, h: 1280 },
-  { src: "/img/bridal-hairstyling-braid.jpg", alt: "Bridal braid with jasmine flowers and gold jadai billai styled in Chennai", caption: "Jadai alangaram", w: 912, h: 1368 },
-  { src: "/img/saree-draping-kanjivaram.jpg", alt: "Bride in a green Kanjivaram saree with kundan jewellery, professionally draped", caption: "Kanjivaram draping", w: 853, h: 1280 },
-  { src: "/img/hairstyling-messy-braid.jpg", alt: "Messy bridal braid with pearl hair pins on a blue Kanjivaram saree", caption: "Messy braid work", w: 853, h: 1280 },
-  { src: "/img/bridal-hd-makeup.jpg", alt: "South Indian bride with HD bridal makeup, choker and maang tikka", caption: "Bridal HD makeup", w: 912, h: 1368 },
-  { src: "/img/jadai-alangaram-flower-work.jpg", alt: "Full flower jadai alangaram with kunjalam for a traditional Tamil bride", caption: "Full flower jadai", w: 1200, h: 1600 },
-  { src: "/img/party-makeup.jpg", alt: "Party makeup and hairstyling look by Shaarmika's Bridal Studio", caption: "Function look", w: 853, h: 1280 },
-  { src: "/img/engagement-makeup.jpg", alt: "Engagement makeup with soft glam finish and green silk blouse", caption: "Engagement", w: 912, h: 1368 },
-  { src: "/img/bride-portfolio-02.jpg", alt: "Bride styled by Shaarmika's Bridal Studio at her wedding venue in Chennai", caption: "On-location styling", w: 1066, h: 1600 },
-  { src: "/img/bride-portfolio-04.jpg", alt: "Tamil bride with flower jadai and silk saree at a Chennai wedding hall", caption: "Wedding day", w: 1200, h: 1600 },
-  { src: "/img/bride-portfolio-05.jpg", alt: "Bridal hairstyling and saree draping completed at the venue in Chennai", caption: "Getting ready", w: 1200, h: 1600 },
-  { src: "/img/bride-portfolio-08.jpg", alt: "Bridal braid decorated with fresh flowers for a traditional Tamil wedding", caption: "Flower braid", w: 1200, h: 1600 },
+  { src: "/img/hero-traditional-bridal-look.jpg", caption: "Muhurtham · Kundrathur", w: 853, h: 1280 },
+  { src: "/img/bridal-hairstyling-braid.jpg", caption: "Jadai alangaram", w: 912, h: 1368 },
+  { src: "/img/saree-draping-kanjivaram.jpg", caption: "Kanjivaram draping", w: 853, h: 1280 },
+  { src: "/img/hairstyling-messy-braid.jpg", caption: "Messy braid work", w: 853, h: 1280 },
+  { src: "/img/bridal-hd-makeup.jpg", caption: "Bridal HD makeup", w: 912, h: 1368 },
+  { src: "/img/jadai-alangaram-flower-work.jpg", caption: "Full flower jadai", w: 1200, h: 1600 },
+  { src: "/img/party-makeup.jpg", caption: "Function look", w: 853, h: 1280 },
+  { src: "/img/engagement-makeup.jpg", caption: "Engagement", w: 912, h: 1368 },
+  { src: "/img/bride-portfolio-02.jpg", caption: "On-location styling", w: 1066, h: 1600 },
+  { src: "/img/bride-portfolio-04.jpg", caption: "Wedding day", w: 1200, h: 1600 },
+  { src: "/img/bride-portfolio-05.jpg", caption: "Getting ready", w: 1200, h: 1600 },
+  { src: "/img/bride-portfolio-08.jpg", caption: "Flower braid", w: 1200, h: 1600 },
 ];
 
 /* ------------------------------------------------------------------ */

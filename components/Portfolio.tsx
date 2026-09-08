@@ -1,9 +1,25 @@
 import Image from "next/image";
 import Icon from "./Icon";
 import Reveal from "./Reveal";
+import { HOME_CONTEXT, photoAlt } from "@/lib/photos";
 import { contact, portfolio } from "@/lib/site";
 
-export default function Portfolio() {
+/**
+ * The same twelve photographs appear on all 29 pages. `context` is the keyword
+ * phrase of the page they are on, which is appended to each photo's factual
+ * description — so no alt string is repeated across the site while every one of
+ * them still describes the actual picture.
+ */
+export default function Portfolio({
+  context = HOME_CONTEXT,
+  exclude = [],
+}: {
+  context?: string;
+  /** Photos the page already shows above — dropped so nothing repeats. */
+  exclude?: string[];
+}) {
+  const shots = portfolio.filter((s) => !exclude.includes(s.src));
+
   return (
     <section className="sec" id="portfolio">
       <div className="wrap">
@@ -18,11 +34,11 @@ export default function Portfolio() {
         </Reveal>
 
         <Reveal className="pf-wall">
-          {portfolio.map((shot) => (
+          {shots.map((shot) => (
             <figure key={shot.src}>
               <Image
                 src={shot.src}
-                alt={shot.alt}
+                alt={photoAlt(shot.src, context)}
                 width={shot.w}
                 height={shot.h}
                 sizes="(max-width: 760px) 46vw, (max-width: 1080px) 31vw, 285px"

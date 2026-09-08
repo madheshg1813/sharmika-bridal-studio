@@ -4,6 +4,7 @@ import Icon, { Stars } from "@/components/Icon";
 import { GoogleLogo, JustdialLogo, WaMark } from "@/components/PlatformLogos";
 import { contact, heroPlatforms, telLink, waLink } from "@/lib/site";
 import { pathOf, type LandingPage } from "@/lib/pages";
+import { contextFor, photoAlt } from "@/lib/photos";
 
 const platformLogo: Record<string, React.ReactNode> = {
   google: <GoogleLogo />,
@@ -115,11 +116,13 @@ export default function LandingHero({
             />
           </figure>
           {/* Second frame reuses the page's own feature photo, so every landing
-              page shows two images relevant to that specific service. */}
+              page shows two images relevant to that specific service. It gets a
+              description built from the photo registry rather than page.featureAlt,
+              which FeatureSplit uses further down the same page. */}
           <figure className="hero-shot hero-shot--b">
             <Image
               src={page.featureImage}
-              alt={page.featureAlt}
+              alt={photoAlt(page.featureImage, contextFor(page.slug))}
               width={912}
               height={1368}
               priority

@@ -24,7 +24,10 @@ npm run audit http://localhost:3000 # in another
 
 | Path | What it is |
 | --- | --- |
-| `lib/site.ts` | **Every piece of business content** — phones, address, the artist profile (`artist`), services, packages, FAQs, areas, testimonials. Edit here, not in components. |
+| `lib/site.ts` | **Every piece of business content** — phones, address, the artist profile (`artist`), services, packages, FAQs, areas, placeholder testimonials. Edit here, not in components. |
+| `lib/reviews.ts` | Real Google reviews. Empty by default; filling it in turns on the reviews section and the Review/AggregateRating schema. |
+| `lib/photos.ts` | What is in each photograph, plus each page's keyword phrase. Alt text is composed from the two, so no alt string repeats anywhere on the site. |
+| `lib/og.tsx` | The 1200×630 Open Graph card every page's `opengraph-image.tsx` renders. |
 | `app/layout.tsx` | Metadata (title/description/OG/Twitter), fonts, and the LocalBusiness JSON-LD. |
 | `app/page.tsx` | Home page section order + the FAQPage JSON-LD. |
 | `app/about/page.tsx` | About page — Thulasi's profile, story, journey and skills, plus Person JSON-LD. |
@@ -174,7 +177,18 @@ Search the codebase for `TODO(client)`. Specifically:
 5. **Map coordinates.** `contact.geo` is approximate for Kundrathur — replace with the real pin from Google Maps.
 6. **Opening hours.** "7 AM – 9 PM daily" is assumed; confirm and update both `contact.hours` and the JSON-LD in `app/layout.tsx`.
 7. **Bride count.** "500+ brides" in `stats` (`lib/site.ts`) is a placeholder — put the real figure in or remove that tile. The "5+ years" tile now matches Thulasi's stated experience.
-8. **Testimonials.** The three in `lib/site.ts` are written placeholders, **not real reviews**. Replace with actual Google review text (with the reviewer's permission) before going live.
+8. **Reviews — the one thing still missing.** `lib/reviews.ts` is empty, so the
+   site currently falls back to the three *written placeholders* in
+   `lib/site.ts`. Paste the real Google Business Profile reviews into
+   `lib/reviews.ts` (author, rating, date, text) and set `aggregate`. That one
+   edit switches on the reviews section across all 29 pages **and** the
+   `Review` / `AggregateRating` structured data — both stay off until then,
+   because marking up reviews that nobody actually wrote is a structured-data
+   policy violation.
+
+   Note: Google does not render star snippets for a business marking up reviews
+   of *itself*, so do not expect rich-result stars. The markup still matters for
+   assistants and AI search, which is what `/llms.txt` is also aimed at.
 9. **Platform ratings.** The hero credibility strip and the Find Us Online cards deliberately carry **no rating numbers** — the mechanism is built but the values are empty. Fill `rating` and `count` in `heroPlatforms` (`lib/site.ts`) once the profiles have settled scores, and add `aggregateRating` to the JSON-LD at the same time. Never a made-up figure.
    *(The competitor reference showed "4.9 / 2500+ clients" style cards — that pattern is supported, it just needs real numbers.)*
 10. **Justdial "Listed since 2025".** Taken from the listing URL's date stamp — confirm before launch.

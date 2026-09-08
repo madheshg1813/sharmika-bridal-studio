@@ -571,6 +571,17 @@ p{margin:0}
 .tst b{font-size:.95rem;display:block}
 .tst small{color:var(--muted);font-size:.8rem}
 @media (max-width:940px){.tst-grid{grid-template-columns:1fr}}
+/* Google aggregate badge under the reviews heading */
+.rv-agg{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:9px 16px;
+  background:#fff;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:.92rem}
+.rv-agg svg{width:17px;height:17px}
+.rv-agg b{font-size:1.06rem;font-family:var(--font-display)}
+.rv-agg .stars{display:flex;gap:2px;color:#FFA412}
+.rv-agg .stars svg{width:14px;height:14px}
+.rv-agg span{color:var(--muted)}
+/* the little Google mark on each card, pushed to the far edge of the footer */
+.tst .rv-src{margin-left:auto;display:grid;place-items:center;opacity:.75}
+.tst .rv-src svg{width:16px;height:16px}
 
 /* ---------- 13. Areas ---------- */
 .areas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}

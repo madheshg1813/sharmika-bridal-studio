@@ -5,6 +5,7 @@ import FloatingActions from "@/components/FloatingActions";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Portfolio from "@/components/Portfolio";
+import Reviews from "@/components/Reviews";
 import LandingHero from "@/components/landing/LandingHero";
 import {
   FactStrip,
@@ -14,6 +15,8 @@ import {
   ValueGrid,
 } from "@/components/landing/LandingSections";
 import { allSlugs, getPage, pathOf, pillarOf, type LandingPage } from "@/lib/pages";
+import { contextFor } from "@/lib/photos";
+import { aggregateRatingSchema, reviewSchema } from "@/lib/reviews";
 import { site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -42,13 +45,15 @@ export async function generateMetadata({
       url: `${site.url}${pathOf(page.slug)}`,
       title: page.title,
       description: page.description,
-      images: [{ url: page.heroImage, width: 912, height: 1368, alt: page.heroAlt }],
+      siteName: site.name,
+      locale: site.locale,
+      // og:image is the generated 1200x630 card in this folder's
+      // opengraph-image.tsx, not the portrait hero photo.
     },
     twitter: {
       card: "summary_large_image",
       title: page.title,
       description: page.description,
-      images: [page.heroImage],
     },
   };
 }
@@ -85,7 +90,11 @@ export default async function LandingRoute({
         <ValueGrid page={page} />
         <FeatureSplit page={page} />
         <FactStrip page={page} />
-        <Portfolio />
+        <Portfolio
+          context={contextFor(page.slug)}
+          exclude={[page.heroImage, page.featureImage]}
+        />
+        <Reviews />
         <FaqTwoCol page={page} />
         <RelatedLinks page={page} />
         <CtaBand />
@@ -117,6 +126,26 @@ function schema(page: LandingPage, crumb: { label: string; href: string }[]) {
         provider: { "@id": `${site.url}/#business` },
         areaServed: { "@type": "City", name: "Chennai" },
         audience: { "@type": "Audience", audienceType: "Brides in Chennai" },
+        // Both are undefined until real Google reviews are added to
+        // lib/reviews.ts, so the keys simply do not appear.
+        aggregateRating: aggregateRatingSchema(),
+        review: reviewSchema(`${site.url}/#business`),
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: page.title,
+        description: page.description,
+        isPartOf: { "@id": `${site.url}/#website` },
+        about: { "@id": `${site.url}/#business` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${site.url}${page.heroImage}`,
+          caption: page.heroAlt,
+        },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        inLanguage: "en-IN",
       },
       {
         "@type": "FAQPage",
