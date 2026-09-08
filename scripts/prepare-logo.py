@@ -43,11 +43,17 @@ px = img.load()
 out = Image.new("RGBA", (w, h))
 op = out.load()
 
+# Compression noise leaves the "black" background sitting at brightness 1-25.
+# Left alone that becomes a faint grey haze over the whole canvas, very visible
+# once the logo is placed on a white header. Anything under FLOOR is cut to
+# fully transparent; everything above is rescaled so real edges stay smooth.
+FLOOR = 26
+
 for y in range(h):
     for x in range(w):
         r, g, b = px[x, y]
         a = max(r, g, b)  # brightness drives opacity
-        if a == 0:
+        if a <= FLOOR:
             op[x, y] = (0, 0, 0, 0)
         else:
             # un-premultiply so edge pixels keep their true gold, not a
@@ -57,7 +63,7 @@ for y in range(h):
                 min(255, int(r * s)),
                 min(255, int(g * s)),
                 min(255, int(b * s)),
-                a,
+                min(255, int((a - FLOOR) * 255 / (255 - FLOOR))),
             )
 
 # ---- trim fully transparent margins -------------------------------------

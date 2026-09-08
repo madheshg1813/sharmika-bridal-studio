@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-  <!-- Favicon lockup: the same S motif, but solid orange with a white stroke
-       so it survives 16px. The full logo's dashed ring, bindi and sparkle
-       disappear at that size. -->
-  <circle cx="60" cy="60" r="60" fill="#DB5209"/>
-  <path d="M 74 39 C 56 33 45 43 47.5 53 C 50 63 71 62 73.5 73 C 76 85 58 92 42 84"
-        fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="74" cy="39" r="5" fill="#FFFFFF"/>
-</svg>

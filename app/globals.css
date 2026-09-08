@@ -160,9 +160,11 @@ p{margin:0}
 .hdr .wrap{display:flex;align-items:center;gap:clamp(12px,1.8vw,26px);min-height:var(--nav-h);position:relative}
 
 .brand{display:flex;align-items:center;gap:12px;flex:none}
-.brand-mark{width:50px;height:50px;flex:none;border-radius:50%;display:block;
-  box-shadow:0 6px 18px -8px rgba(51,23,42,.4)}
-.brand-mark svg{width:100%;height:100%;display:block}
+.brand-mark{width:50px;height:50px;flex:none;border-radius:50%;display:grid;place-items:center;
+  background:var(--plum);overflow:hidden;box-shadow:0 6px 18px -8px rgba(51,23,42,.45)}
+.brand-mark img{width:78%;height:78%;object-fit:contain;display:block}
+/* On the plum footer the disc would vanish, so lift it a shade. */
+.ft .brand-mark{background:var(--plum-2)}
 .brand-txt{display:grid;line-height:1}
 .brand-name{font-family:var(--ff-d);font-weight:700;font-size:1.18rem;letter-spacing:-.02em}
 .brand-sub{font-size:.6rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--orange-dk);margin-top:5px}
