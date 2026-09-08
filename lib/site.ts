@@ -7,8 +7,9 @@ export const site = {
   name: "Shaarmika's Bridal Studio",
   legalName: "Shaarmika's Beauty Parlour & Bridal Studio",
   tagline: "Bridal Studio in Kundrathur, Chennai",
-  // TODO(client): replace with the live domain before launch.
-  url: "https://shaarmikasbridalstudio.com",
+  // Live Railway deployment. Swap for the custom domain once it is attached —
+  // this feeds every canonical, OpenGraph URL and sitemap entry.
+  url: "https://shaarmika-bridal-studio-production.up.railway.app",
   locale: "en_IN",
 } as const;
 
