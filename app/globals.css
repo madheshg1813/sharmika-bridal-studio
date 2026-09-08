@@ -418,6 +418,11 @@ p{margin:0}
   }
   .svc-fig::after{box-shadow:none}
   .svc-fig img{object-position:50% 18%}
+  /* The desktop rule `.svc-row.is-active .svc-fig` has higher specificity than
+     the plain `.svc-fig` above (media queries add none), so without this the
+     active card yanked its image up by half its height — the "jumping". */
+  .svc-row.is-active .svc-fig{transform:none}
+  .svc-fig{transition:none}
 
   .svc-body{grid-area:body;min-width:0}
   .svc-row h3{font-size:clamp(1rem,2.3vw,1.28rem);line-height:1.22}
