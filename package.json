@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "upload:images": "node scripts/upload-to-cloudinary.mjs",
     "check:images": "node scripts/check-cloudinary.mjs",
-    "audit": "node scripts/audit-site.mjs"
+    "audit": "node scripts/audit-site.mjs",
+    "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.41.0",
@@ -20,6 +21,7 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
+    "@railway/cli": "^5.49.6",
     "@types/node": "^26.4.1",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
