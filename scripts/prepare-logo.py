@@ -4,7 +4,7 @@ Turns the gold-on-black logo into transparent PNGs for the site.
     1. Save the logo as  Assets/logo.png   (or .jpg)
     2. python scripts/prepare-logo.py
 
-Outputs into public/:
+Outputs into public/img/ (so they are covered by the Cloudinary upload):
     logo-full.png     whole lockup, transparent  (footer, OG, print)
     logo-mark.png     just the crowned S emblem  (header brand mark)
 
@@ -70,9 +70,9 @@ for y in range(h):
 bbox = out.getbbox()
 if bbox:
     out = out.crop(bbox)
-os.makedirs("public", exist_ok=True)
-out.save("public/logo-full.png", "PNG", optimize=True)
-print(f"wrote public/logo-full.png  {out.size[0]}x{out.size[1]}")
+os.makedirs("public/img", exist_ok=True)
+out.save("public/img/logo-full.png", "PNG", optimize=True)
+print(f"wrote public/img/logo-full.png  {out.size[0]}x{out.size[1]}")
 
 # ---- emblem only ---------------------------------------------------------
 # The wordmark sits under the crowned S. At header size a stacked lockup is
@@ -92,10 +92,10 @@ square.paste(
     ((side - emblem.size[0]) // 2, (side - emblem.size[1]) // 2),
     emblem,
 )
-square.save("public/logo-mark.png", "PNG", optimize=True)
-print(f"wrote public/logo-mark.png  {square.size[0]}x{square.size[1]}")
+square.save("public/img/logo-mark.png", "PNG", optimize=True)
+print(f"wrote public/img/logo-mark.png  {square.size[0]}x{square.size[1]}")
 
 print(
-    "\nCheck public/logo-mark.png — if the crop cut off the crown or included "
+    "\nCheck public/img/logo-mark.png — if the crop cut off the crown or included "
     "part of the wordmark, adjust the 0.60 factor in this script.\n"
 )

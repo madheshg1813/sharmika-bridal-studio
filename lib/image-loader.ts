@@ -15,9 +15,11 @@ const FOLDER = process.env.NEXT_PUBLIC_CLOUDINARY_FOLDER || "shaarmika";
 type LoaderArgs = { src: string; width: number; quality?: number };
 
 export default function imageLoader({ src, width, quality }: LoaderArgs): string {
-  // Already absolute, or misconfigured: hand back the original so the image
-  // still renders (unoptimised) rather than 404ing.
-  if (!CLOUD || /^https?:\/\//.test(src)) return src;
+  // Only /img/ is mirrored to Cloudinary (see scripts/upload-to-cloudinary.mjs).
+  // Anything else — or an absolute URL, or no cloud configured — is handed back
+  // untouched. Rewriting every local path meant assets outside /img/ resolved to
+  // a public_id that had never been uploaded, and 404'd.
+  if (!CLOUD || /^https?:\/\//.test(src) || !src.startsWith("/img/")) return src;
 
   // /img/bridal-hd-makeup.jpg  ->  shaarmika/bridal-hd-makeup
   const publicId = src

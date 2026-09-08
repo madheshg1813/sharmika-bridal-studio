@@ -13,7 +13,7 @@ export default function BrandMark({ className = "brand-mark" }: { className?: st
   return (
     <span className={className} aria-hidden="true">
       <Image
-        src="/logo-mark.png"
+        src="/img/logo-mark.png"
         alt=""
         width={732}
         height={732}
