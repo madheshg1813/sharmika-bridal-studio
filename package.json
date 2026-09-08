@@ -1,0 +1,33 @@
+{
+  "name": "shaarmika-bridal-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shaarmika Bridal Studio \u2014 bridal makeup artist in Kundrathur, Chennai.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p ${PORT:-3000}",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "upload:images": "node scripts/upload-to-cloudinary.mjs",
+    "check:images": "node scripts/check-cloudinary.mjs",
+    "audit": "node scripts/audit-site.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^1.41.0",
+    "next": "^16.3.4",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.1",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "cloudinary": "^2.11.0",
+    "dotenv": "^17.4.2",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
