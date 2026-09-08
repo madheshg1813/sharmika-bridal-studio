@@ -81,13 +81,44 @@ something like `shaarmika-bridal-studio-production.up.railway.app`.
 
 ---
 
-## 5. Point the site at its real domain
+## 5. Custom domain — shaarmikasbridalstudio.in
 
-`site.url` in `lib/site.ts` is still the placeholder
-`https://shaarmikasbridalstudio.com`. It feeds canonicals, OpenGraph URLs and
-the sitemap, so **update it to the live URL** (Railway domain or the custom
-domain once attached) and redeploy. Leaving it wrong means Google sees
-canonical tags pointing at a domain that does not exist.
+The registrar is **GoDaddy** (nameservers `ns61/ns62.domaincontrol.com`). GoDaddy
+does not support `CNAME` or `ALIAS` on the root of a domain, so the bare domain
+cannot point at Railway directly — attempting it returns *"Invalid name provided
+for record data"*. The canonical host is therefore **`www`**, with the root
+301-redirected to it by GoDaddy's own forwarder.
+
+### DNS records (GoDaddy → Domain → DNS → Manage Zones)
+
+First **delete** the existing `A  @  → WebsiteBuilder Site` record. It points the
+root at GoDaddy's site builder and blocks forwarding.
+
+Then add:
+
+| Type  | Name                  | Value                                                                        | TTL     |
+|-------|-----------------------|------------------------------------------------------------------------------|---------|
+| CNAME | `www`                 | `jd183t9y.up.railway.app`                                                      | 1 hour  |
+| TXT   | `_railway-verify.www` | `railway-verify=0d7ac9dbd46d67383cad5234df8cbfa95773ee05c3dd3465f093565bd96a1137` | 1 hour  |
+
+### Root redirect (GoDaddy → Domain → Forwarding)
+
+Forward **Domain** (not subdomain):
+
+- Destination: `https://www.shaarmikasbridalstudio.in`
+- Type: **Permanent (301)**
+- Settings: **Forward only** — *not* "Forward with masking". Masking serves the
+  site inside a frame under the wrong URL, which breaks canonicals and SEO.
+
+### Then
+
+`site.url` in `lib/site.ts` is already `https://www.shaarmikasbridalstudio.in`.
+Redeploy once `www` resolves, so canonicals, OpenGraph and the sitemap all agree.
+
+> **WHOIS verification.** `.in` registrations are suspended if the registrant
+> email is not verified within 15 days. Complete the verification mail from the
+> registrar before anything else — a suspended domain takes the site down
+> regardless of what DNS says.
 
 ---
 

@@ -7,9 +7,11 @@ export const site = {
   name: "Shaarmika's Bridal Studio",
   legalName: "Shaarmika's Beauty Parlour & Bridal Studio",
   tagline: "Bridal Studio in Kundrathur, Chennai",
-  // Live Railway deployment. Swap for the custom domain once it is attached —
-  // this feeds every canonical, OpenGraph URL and sitemap entry.
-  url: "https://shaarmika-bridal-studio-production.up.railway.app",
+  // Canonical host. `www` rather than the bare domain because GoDaddy cannot
+  // host a CNAME/ALIAS on the root; the apex 301s here via GoDaddy Forwarding.
+  // This feeds every canonical, OpenGraph URL and sitemap entry — changing it
+  // later moves every canonical, so treat it as fixed.
+  url: "https://www.shaarmikasbridalstudio.in",
   locale: "en_IN",
 } as const;
 
