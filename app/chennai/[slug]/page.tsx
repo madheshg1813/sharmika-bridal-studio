@@ -16,7 +16,6 @@ import {
 } from "@/components/landing/LandingSections";
 import { allSlugs, getPage, pathOf, pillarOf, type LandingPage } from "@/lib/pages";
 import { contextFor } from "@/lib/photos";
-import { aggregateRatingSchema, reviewSchema } from "@/lib/reviews";
 import { site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -126,10 +125,11 @@ function schema(page: LandingPage, crumb: { label: string; href: string }[]) {
         provider: { "@id": `${site.url}/#business` },
         areaServed: { "@type": "City", name: "Chennai" },
         audience: { "@type": "Audience", audienceType: "Brides in Chennai" },
-        // Both are undefined until real Google reviews are added to
-        // lib/reviews.ts, so the keys simply do not appear.
-        aggregateRating: aggregateRatingSchema(),
-        review: reviewSchema(`${site.url}/#business`),
+        // No aggregateRating or review here on purpose. The reviews are about
+        // the studio, not about this one service, and the business node in
+        // app/layout.tsx already carries them on every page. Repeating them
+        // here would emit each review twice per page and would claim a rating
+        // for a service that was never rated on its own.
       },
       {
         "@type": "WebPage",

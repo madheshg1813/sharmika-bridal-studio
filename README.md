@@ -24,8 +24,8 @@ npm run audit http://localhost:3000 # in another
 
 | Path | What it is |
 | --- | --- |
-| `lib/site.ts` | **Every piece of business content** — phones, address, the artist profile (`artist`), services, packages, FAQs, areas, placeholder testimonials. Edit here, not in components. |
-| `lib/reviews.ts` | Real Google reviews. Empty by default; filling it in turns on the reviews section and the Review/AggregateRating schema. |
+| `lib/site.ts` | **Every piece of business content** — phones, address, the artist profile (`artist`), services, packages, FAQs, areas. Edit here, not in components. |
+| `lib/reviews.ts` | The real Google reviews, verbatim, plus the profile's rating and count. Drives the reviews section and the Review/AggregateRating schema. |
 | `lib/photos.ts` | What is in each photograph, plus each page's keyword phrase. Alt text is composed from the two, so no alt string repeats anywhere on the site. |
 | `lib/og.tsx` | The 1200×630 Open Graph card every page's `opengraph-image.tsx` renders. |
 | `app/layout.tsx` | Metadata (title/description/OG/Twitter), fonts, and the LocalBusiness JSON-LD. |
@@ -177,14 +177,15 @@ Search the codebase for `TODO(client)`. Specifically:
 5. **Map coordinates.** `contact.geo` is approximate for Kundrathur — replace with the real pin from Google Maps.
 6. **Opening hours.** "7 AM – 9 PM daily" is assumed; confirm and update both `contact.hours` and the JSON-LD in `app/layout.tsx`.
 7. **Bride count.** "500+ brides" in `stats` (`lib/site.ts`) is a placeholder — put the real figure in or remove that tile. The "5+ years" tile now matches Thulasi's stated experience.
-8. **Reviews — the one thing still missing.** `lib/reviews.ts` is empty, so the
-   site currently falls back to the three *written placeholders* in
-   `lib/site.ts`. Paste the real Google Business Profile reviews into
-   `lib/reviews.ts` (author, rating, date, text) and set `aggregate`. That one
-   edit switches on the reviews section across all 29 pages **and** the
-   `Review` / `AggregateRating` structured data — both stay off until then,
-   because marking up reviews that nobody actually wrote is a structured-data
-   policy violation.
+8. **Reviews.** `lib/reviews.ts` holds the 10 Google reviews transcribed from
+   the Business Profile, and `aggregate` is 4.9 / 12 to match it. Two of the 12
+   are not transcribed — one is truncated behind Google's "More" link, one was
+   not captured. Add them when convenient; the count stays 12 either way,
+   because the aggregate describes the profile, not the file.
+
+   Never edit review text for tone, grammar or length: `Review` markup asserts
+   a named person wrote those words. Never raise `aggregate` above what the
+   profile shows.
 
    Note: Google does not render star snippets for a business marking up reviews
    of *itself*, so do not expect rich-result stars. The markup still matters for

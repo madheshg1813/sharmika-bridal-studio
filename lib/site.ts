@@ -25,9 +25,12 @@ export const contact = {
   whatsapp: "919003116040",
   whatsappMessage:
     "Hi Shaarmika's Bridal Studio! I'd like to check your availability and bridal package details.",
-  // TODO(client): confirm the exact door number / street before launch.
+  // Transcribed from the Google Business Profile. This must stay character-for-
+  // character identical to the address on Google and on Justdial — inconsistent
+  // NAP (name/address/phone) across listings is one of the things that most
+  // reliably holds a local business back in map results.
   address: {
-    street: "Near P.G. Apartments (Back Side)",
+    street: "10, Balaji Street, Vishal Nagar, Manikandan Nagar",
     locality: "Kundrathur",
     region: "Tamil Nadu",
     city: "Chennai",
@@ -329,31 +332,6 @@ export const steps = [
   {
     title: "Touch-ups till you leave",
     text: "Blotting, lip refresh and drape re-pinning between ceremonies, so the last photo of the night looks like the first.",
-  },
-];
-
-/* ------------------------------------------------------------------ */
-/* Testimonials — TODO(client): replace with real Google reviews.      */
-/* ------------------------------------------------------------------ */
-
-export const testimonials = [
-  {
-    quote:
-      "My muhurtham was at 6 in the morning and they reached by 3 AM without me having to call once. The makeup held through the homam smoke and the whole reception.",
-    name: "Divya R.",
-    place: "Kundrathur",
-  },
-  {
-    quote:
-      "I was worried about looking too fair in the photos because that happened at my sister's wedding. They matched my neck perfectly and the pictures came out exactly like me.",
-    name: "Preethi S.",
-    place: "Porur",
-  },
-  {
-    quote:
-      "They did my makeup, my mother's and my sister's at home, and still finished before time. The jadai alangaram with the flowers was the thing everyone kept asking about.",
-    name: "Nandhini K.",
-    place: "Tambaram",
   },
 ];
 

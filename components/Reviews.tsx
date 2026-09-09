@@ -2,7 +2,7 @@ import { GoogleLogo } from "./PlatformLogos";
 import { Stars } from "./Icon";
 import Reveal from "./Reveal";
 import { aggregate, hasReviews, reviews } from "@/lib/reviews";
-import { contact, testimonials } from "@/lib/site";
+import { contact } from "@/lib/site";
 
 const MONTH = new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric" });
 
@@ -12,35 +12,17 @@ function when(iso: string) {
 }
 
 /**
- * What clients say.
+ * Real Google reviews, shown on every page.
  *
- * Two modes, decided by whether lib/reviews.ts has been filled in:
+ * There is no placeholder path any more: if lib/reviews.ts is ever emptied,
+ * this renders nothing rather than falling back to written copy. A testimonial
+ * wall that nobody actually wrote is worse than no wall.
  *
- *   real reviews present  → renders them, credited to Google, with the profile
- *                           rating in the heading. Shown on every page.
- *   no reviews yet        → the home page falls back to the written
- *                           testimonials it already carried; landing pages
- *                           render nothing at all rather than repeating
- *                           unattributed copy across 26 URLs.
+ * Long reviews are clamped to a fixed number of lines so the cards stay even —
+ * the full text is still in the HTML, and the profile link goes to the source.
  */
-export default function Reviews({ fallback = false }: { fallback?: boolean }) {
-  if (!hasReviews && !fallback) return null;
-
-  const items = hasReviews
-    ? reviews.map((r) => ({
-        key: r.author + r.date,
-        rating: r.rating,
-        text: r.text,
-        name: r.author,
-        meta: [r.place, when(r.date)].filter(Boolean).join(" · "),
-      }))
-    : testimonials.map((t) => ({
-        key: t.name,
-        rating: 5,
-        text: t.quote,
-        name: t.name,
-        meta: `${t.place}, Chennai`,
-      }));
+export default function Reviews() {
+  if (!hasReviews) return null;
 
   return (
     <section className="sec" id="reviews">
@@ -51,7 +33,7 @@ export default function Reviews({ fallback = false }: { fallback?: boolean }) {
             What Our <em>Brides Say</em>
           </h2>
 
-          {hasReviews && aggregate && (
+          {aggregate && (
             <p className="rv-agg">
               <GoogleLogo />
               <b>{aggregate.rating.toFixed(1)}</b>
@@ -64,26 +46,24 @@ export default function Reviews({ fallback = false }: { fallback?: boolean }) {
         </Reveal>
 
         <div className="tst-grid">
-          {items.map((t, i) => (
-            <Reveal as="figure" key={t.key} className="tst" delay={i * 80}>
-              <Stars count={t.rating} />
+          {reviews.map((r, i) => (
+            <Reveal as="figure" key={r.author + r.date} className="tst" delay={i * 60}>
+              <Stars count={r.rating} />
               <blockquote>
-                <p>{t.text}</p>
+                <p>{r.text}</p>
               </blockquote>
               <figcaption>
                 <footer>
                   <span className="av" aria-hidden="true">
-                    {t.name.charAt(0)}
+                    {r.author.charAt(0).toUpperCase()}
                   </span>
                   <span>
-                    <b>{t.name}</b>
-                    <small>{t.meta}</small>
+                    <b>{r.author}</b>
+                    <small>{[r.place, when(r.date)].filter(Boolean).join(" · ")}</small>
                   </span>
-                  {hasReviews && (
-                    <span className="rv-src" title="Review from Google">
-                      <GoogleLogo />
-                    </span>
-                  )}
+                  <span className="rv-src" title="Review from Google">
+                    <GoogleLogo />
+                  </span>
                 </footer>
               </figcaption>
             </Reveal>
@@ -97,7 +77,7 @@ export default function Reviews({ fallback = false }: { fallback?: boolean }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Read our Google reviews
+            Read all {aggregate?.count ?? reviews.length} reviews on Google
           </a>
         </div>
       </div>

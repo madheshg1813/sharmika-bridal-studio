@@ -34,7 +34,7 @@ export default function HomePage() {
         <Packages />
         <Portfolio context={HOME_CONTEXT} />
         <Process />
-        <Reviews fallback />
+        <Reviews />
         <Credibility />
         <Areas />
         <Faq />

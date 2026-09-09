@@ -4,6 +4,7 @@ import CtaBand from "@/components/CtaBand";
 import FloatingActions from "@/components/FloatingActions";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import Reviews from "@/components/Reviews";
 import Icon from "@/components/Icon";
 import Reveal from "@/components/Reveal";
 import { WaMark } from "@/components/PlatformLogos";
@@ -189,6 +190,7 @@ export default function AboutPage() {
           </div>
         </section>
 
+        <Reviews />
         <CtaBand />
       </main>
 

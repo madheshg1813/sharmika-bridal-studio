@@ -3,6 +3,7 @@ import CtaBand from "@/components/CtaBand";
 import FloatingActions from "@/components/FloatingActions";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import Reviews from "@/components/Reviews";
 import Icon from "@/components/Icon";
 import Reveal from "@/components/Reveal";
 import { clustersOf, pathOf, pillars } from "@/lib/pages";
@@ -93,6 +94,7 @@ export default function ChennaiHub() {
           );
         })}
 
+        <Reviews />
         <CtaBand />
       </main>
 
