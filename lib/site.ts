@@ -48,6 +48,22 @@ export const contact = {
   },
 } as const;
 
+/* ------------------------------------------------------------------ */
+/* Analytics                                                           */
+/* ------------------------------------------------------------------ */
+
+/**
+ * A GA4 measurement ID is public by design — it ships in the page source of
+ * every site that uses one — so it lives here rather than in an environment
+ * variable that someone has to remember to set on a new deploy.
+ *
+ * Only loaded in production builds; see components/Analytics.tsx. Set to ""
+ * to switch analytics off everywhere.
+ */
+export const analytics = {
+  ga4: "G-9HRGD7SXRE",
+} as const;
+
 export const waLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
   contact.whatsappMessage,
 )}`;

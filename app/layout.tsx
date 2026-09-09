@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Poppins } from "next/font/google";
+import Analytics from "@/components/Analytics";
 import { aggregateRatingSchema, reviewSchema } from "@/lib/reviews";
 import { artist, contact, site } from "@/lib/site";
 import "./globals.css";
@@ -90,7 +91,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
