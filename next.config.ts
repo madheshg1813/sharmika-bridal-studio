@@ -17,6 +17,25 @@ const nextConfig: NextConfig = {
     deviceSizes: [...DEVICE_SIZES],
     imageSizes: [...IMAGE_SIZES],
   },
+  async redirects() {
+    return [
+      {
+        // Bare domain -> www, which is the canonical host every canonical tag,
+        // OpenGraph URL and sitemap entry points at.
+        //
+        // Today this never fires, because GoDaddy answers the apex itself and
+        // the request does not reach Railway at all. It is here so the apex is
+        // correct the moment it does — whether that comes from GoDaddy
+        // forwarding failing open, a move to Cloudflare, or anyone hitting the
+        // host directly. Cheap, and the alternative is two hosts serving the
+        // same 29 pages.
+        source: "/:path*",
+        has: [{ type: "host", value: "shaarmikasbridalstudio.in" }],
+        destination: "https://www.shaarmikasbridalstudio.in/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

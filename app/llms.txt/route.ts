@@ -35,7 +35,7 @@ export function GET() {
 
 ## Services
 
-${services.map((s) => `- **${s.title}** — ${s.blurb}`).join("\n")}
+${services.map((s) => `- **${s.title}** — ${s.blurb} ${s.blurbMore}`).join("\n")}
 
 ## Packages
 

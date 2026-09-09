@@ -76,7 +76,7 @@ function faqSchema() {
           item: {
             "@type": "Service",
             name: svc.title,
-            description: svc.blurb,
+            description: `${svc.blurb} ${svc.blurbMore}`,
             serviceType: svc.title,
             image: `${site.url}${svc.image}`,
             provider: { "@id": `${site.url}/#business` },

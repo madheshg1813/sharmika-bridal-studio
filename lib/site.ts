@@ -120,7 +120,10 @@ export const heroProof = [
 export type Service = {
   id: string;
   title: string;
+  /** First sentence. Shown at every width. */
   blurb: string;
+  /** Second sentence. Hidden on phones so the copy never cuts mid-word. */
+  blurbMore: string;
   tags: string[];
   image: string;
   alt: string;
@@ -130,8 +133,8 @@ export const services: Service[] = [
   {
     id: "bridal-makeup",
     title: "Bridal HD & Airbrush Makeup",
-    blurb:
-      "Muhurtham, reception or nikah — a long-wear base matched to your skin tone in daylight, built to survive garlands, camera flash and a 14-hour Chennai wedding day.",
+    blurb: "Muhurtham, reception or nikah — a long-wear base matched to your skin tone in daylight.",
+    blurbMore: "Built to survive garlands, camera flash and a 14-hour Chennai wedding day.",
     tags: ["Muhurtham", "Reception", "Nikah", "Christian bridal"],
     image: "/img/bridal-hd-makeup.jpg",
     alt: "South Indian bride in a green silk blouse with HD bridal makeup by Shaarmika's Bridal Studio, Chennai",
@@ -139,8 +142,8 @@ export const services: Service[] = [
   {
     id: "hairstyling",
     title: "Bridal Hairstyling & Jadai Alangaram",
-    blurb:
-      "Traditional jadai alangaram with real flowers, temple braid work, messy braids and volume buns — set with extensions so the shape holds from morning rituals to the last photo.",
+    blurb: "Traditional jadai alangaram with real flowers, braid work and volume buns.",
+    blurbMore: "Messy braids and temple work too, set with extensions so the shape holds from the morning rituals to the last photo.",
     tags: ["Jadai alangaram", "Braid work", "Bun styling", "Hair extensions"],
     image: "/img/bridal-hairstyling-braid.jpg",
     alt: "Traditional South Indian bridal braid with jasmine and rose jadai alangaram styled in Chennai",
@@ -148,8 +151,8 @@ export const services: Service[] = [
   {
     id: "draping",
     title: "Saree & Lehenga Draping",
-    blurb:
-      "Kanjivaram, half-saree, Gujarati and lehenga draping pinned to your body shape — pleats that stay sharp whether you are sitting for the homam or dancing at the reception.",
+    blurb: "Kanjivaram, half-saree, Gujarati and lehenga draping, pinned to your body shape.",
+    blurbMore: "Pleats stay sharp whether you are sitting for the homam or dancing at the reception.",
     tags: ["Kanjivaram", "Half saree", "Lehenga", "Pleat setting"],
     image: "/img/saree-draping-service.jpg",
     alt: "Bride in a green Kanjivaram silk saree professionally draped by Shaarmika's Bridal Studio",
@@ -157,8 +160,8 @@ export const services: Service[] = [
   {
     id: "engagement",
     title: "Engagement & Reception Makeup",
-    blurb:
-      "A lighter, glass-skin finish for the day you meet both families — glowy in person, crisp on camera, and easy to refresh yourself between the ring exchange and dinner.",
+    blurb: "A lighter, glass-skin finish for the day you meet both families.",
+    blurbMore: "Glowy in person, crisp on camera, and easy to refresh yourself between the ring exchange and dinner.",
     tags: ["Engagement", "Reception", "Glass skin", "Soft glam"],
     image: "/img/engagement-makeup.jpg",
     alt: "Engagement makeup look with soft glam finish created by Shaarmika's Bridal Studio, Chennai",
@@ -166,8 +169,8 @@ export const services: Service[] = [
   {
     id: "party",
     title: "Party, Baby Shower & Function Makeup",
-    blurb:
-      "Valaikappu, puberty function, birthday or sangeet — a fresh look for you and the family, done at home so nobody loses half a day travelling to a salon.",
+    blurb: "Valaikappu, puberty function, birthday or sangeet — a fresh look for the whole family.",
+    blurbMore: "Done at home, so nobody loses half a day travelling to a salon.",
     tags: ["Valaikappu", "Puberty function", "Sangeet", "Birthday"],
     image: "/img/baby-shower-makeup.jpg",
     alt: "Baby shower and function makeup look by Shaarmika's Bridal Studio in Kundrathur, Chennai",
@@ -175,8 +178,8 @@ export const services: Service[] = [
   {
     id: "pre-bridal",
     title: "Pre-Bridal, Groom & Family Makeover",
-    blurb:
-      "Facials, de-tan, threading and lash work in the weeks before, plus groom grooming and mother-of-the-bride makeup on the day — one team handling the whole family.",
+    blurb: "Facials, de-tan, threading and lash work in the weeks before the wedding.",
+    blurbMore: "Plus groom grooming and mother-of-the-bride makeup on the day — one team handling the whole family.",
     tags: ["Pre-bridal facial", "De-tan", "Groom makeover", "Family makeup"],
     image: "/img/groom-family-makeover.jpg",
     alt: "Mother-of-the-bride look in a magenta silk saree with layered gold temple jewellery, done at home in Chennai",

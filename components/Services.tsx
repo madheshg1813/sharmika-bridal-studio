@@ -38,7 +38,10 @@ export default function Services() {
 
               <div className="svc-body">
                 <h3>{s.title}</h3>
-                <p>{s.blurb}</p>
+                <p>
+                  {s.blurb}{" "}
+                  <span className="svc-more">{s.blurbMore}</span>
+                </p>
                 <ul className="svc-tags">
                   {s.tags.map((t) => (
                     <li key={t}>{t}</li>

@@ -406,7 +406,7 @@ p{margin:0}
   .svc-row{
     grid-template-columns:clamp(94px,19vw,150px) minmax(0,1fr);
     grid-template-areas:"fig body";
-    align-items:center;
+    align-items:start;
     gap:clamp(12px,2.4vw,20px);
     padding:16px 0;
   }
@@ -414,6 +414,12 @@ p{margin:0}
 
   .svc-fig{
     grid-area:fig;grid-column:auto;position:relative;
+    /* The desktop rule positions this absolutely with top:50%/right:0 and
+       cancels it with translateY(-50%). Going back to flow position kept the
+       offsets but dropped the transform, so every thumbnail sat half a row
+       lower than its own heading and overhung the row below — which is why the
+       photos looked like they belonged to the next service. Reset both. */
+    top:auto;right:auto;
     width:100%;height:auto;aspect-ratio:5/6;margin:0;
     opacity:1;transform:none;
     border-radius:80px 80px 12px 12px;box-shadow:var(--sh-s);
@@ -430,8 +436,11 @@ p{margin:0}
   .svc-row h3{font-size:clamp(1rem,2.3vw,1.28rem);line-height:1.22}
   .svc-row p{
     margin-top:6px;font-size:clamp(.82rem,1.75vw,.93rem);line-height:1.5;max-width:none;
-    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
   }
+  /* Hide the supporting sentence rather than clamping the paragraph. A clamp
+     cut the copy mid-word ("one team handling the…"); dropping a whole
+     sentence always leaves a complete one behind. */
+  .svc-more{display:none}
   .svc-tags{margin-top:9px;gap:6px}
   .svc-tags li{font-size:.68rem;padding:4px 9px}
 }
