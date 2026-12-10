@@ -1,12 +1,6 @@
-import { WaMark } from "./PlatformLogos";
 import Icon from "./Icon";
 import Reveal from "./Reveal";
-import { contact, packages } from "@/lib/site";
-
-function bookLink(name: string, price: string) {
-  const msg = `Hi Shaarmika's Bridal Studio! I'm interested in the ${name} package (${price}). My wedding date is `;
-  return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(msg)}`;
-}
+import { bookHref, packages } from "@/lib/site";
 
 export default function Packages() {
   return (
@@ -45,13 +39,12 @@ export default function Packages() {
                   </li>
                 ))}
               </ul>
+              {/* data-package preselects this tier in the enquiry form */}
               <a
                 className={`btn${p.featured ? "" : " btn--light"}`}
-                href={bookLink(p.name, p.price)}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={bookHref}
+                data-package={p.tier}
               >
-                <WaMark mono={!!p.featured} />
                 Book {p.tier}
               </a>
             </Reveal>

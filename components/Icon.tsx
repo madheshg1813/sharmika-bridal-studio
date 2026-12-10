@@ -9,9 +9,7 @@ import {
   IndianRupee,
   MapPin,
   Menu,
-  MessageCircle,
   Palette,
-  Phone,
   Sparkles,
   Star,
   Truck,
@@ -25,17 +23,14 @@ import type { IconName } from "@/lib/site";
 /**
  * Every icon on the site comes from lucide-react.
  *
- * lucide 1.x removed all brand glyphs, so there is no WhatsApp, Instagram or
- * Google mark available. The closest neutral equivalents are used instead:
- *   whatsapp  -> MessageCircle
+ * lucide 1.x removed all brand glyphs, so there is no Instagram or Google
+ * mark available. The closest neutral equivalents are used instead:
  *   instagram -> Aperture
  *   google    -> MapPin (the Business Profile is a map listing)
  */
 const icons: Record<IconName, LucideIcon> = {
   star: Star,
   check: Check,
-  phone: Phone,
-  whatsapp: MessageCircle,
   instagram: Aperture,
   arrow: ArrowRight,
   pin: MapPin,

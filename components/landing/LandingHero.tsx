@@ -1,8 +1,8 @@
 import { Fragment } from "react";
 import Image from "next/image";
 import Icon, { Stars } from "@/components/Icon";
-import { GoogleLogo, JustdialLogo, WaMark } from "@/components/PlatformLogos";
-import { contact, heroPlatforms, telLink, waLink } from "@/lib/site";
+import { GoogleLogo, JustdialLogo } from "@/components/PlatformLogos";
+import { bookHref, contact, heroPlatforms } from "@/lib/site";
 import { pathOf, type LandingPage } from "@/lib/pages";
 import { contextFor, photoAlt } from "@/lib/photos";
 
@@ -65,12 +65,11 @@ export default function LandingHero({
           </ul>
 
           <div className="btn-row">
-            <a className="btn" href={waLink} target="_blank" rel="noopener noreferrer">
-              <WaMark mono />
+            <a className="btn" href={bookHref}>
               Book Appointment
             </a>
-            <a className="btn btn--light" href={telLink}>
-              Call {contact.phones[0].display}
+            <a className="btn btn--light" href="#faq">
+              Common Questions
             </a>
           </div>
 

@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Icon from "@/components/Icon";
 import Reveal from "@/components/Reveal";
-import { WaMark } from "@/components/PlatformLogos";
-import { waLink } from "@/lib/site";
+import { bookHref } from "@/lib/site";
 import { linksFor, pathOf, type LandingPage } from "@/lib/pages";
 
 /* ------------------------------------------------------------------ */
@@ -183,9 +182,8 @@ export function RelatedLinks({ page }: { page: LandingPage }) {
             Not sure which service you need?
             <span>Send your wedding date and we will tell you what is worth booking.</span>
           </p>
-          <a className="btn" href={waLink} target="_blank" rel="noopener noreferrer">
-            <WaMark mono />
-            Ask on WhatsApp
+          <a className="btn" href={bookHref}>
+            Send an Enquiry
           </a>
         </Reveal>
       </div>

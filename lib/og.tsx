@@ -133,7 +133,7 @@ export async function ogCard({ eyebrow, title, subtitle, image }: OgCard) {
                 {site.name}
               </div>
               <div style={{ display: "flex", fontSize: 19, color: "#C9AEBD", marginTop: 3 }}>
-                {contact.address.locality}, {contact.address.city} · {contact.phones[0].display}
+                {contact.address.locality}, {contact.address.city} · {site.url.replace(/^https?:\/\/(www\.)?/, "")}
               </div>
             </div>
           </div>

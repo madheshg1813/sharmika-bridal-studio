@@ -1,8 +1,7 @@
 import BrandMark from "./BrandMark";
-import { WaMark } from "./PlatformLogos";
 import Icon from "./Icon";
 import { navTree } from "@/lib/pages";
-import { areas, artist, contact, site } from "@/lib/site";
+import { areas, artist, bookHref, contact, site } from "@/lib/site";
 
 const menu = navTree();
 
@@ -42,14 +41,8 @@ export default function Footer() {
               <a href={contact.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                 <Icon name="instagram" />
               </a>
-              <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                <WaMark mono />
-              </a>
               <a href={contact.social.google} target="_blank" rel="noopener noreferrer" aria-label="Google Business Profile">
                 <Icon name="google" />
-              </a>
-              <a href={`tel:${contact.phones[0].tel}`} aria-label="Call the studio">
-                <Icon name="phone" />
               </a>
             </div>
           </div>
@@ -86,12 +79,13 @@ export default function Footer() {
               {address.region} {address.postalCode}
             </address>
             <ul style={{ marginTop: "16px" }}>
-              {contact.phones.map((p) => (
-                <li key={p.tel}>
-                  <a href={`tel:${p.tel}`}>{p.display}</a>
-                </li>
-              ))}
               <li>{contact.hours}</li>
+              <li>
+                <a className="ft-enq" href={bookHref}>
+                  Send an enquiry
+                  <Icon name="arrow" />
+                </a>
+              </li>
             </ul>
           </div>
         </div>

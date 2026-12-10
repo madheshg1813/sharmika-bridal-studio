@@ -24,7 +24,7 @@ npm run audit http://localhost:3000 # in another
 
 | Path | What it is |
 | --- | --- |
-| `lib/site.ts` | **Every piece of business content** — phones, address, the artist profile (`artist`), services, packages, FAQs, areas. Edit here, not in components. |
+| `lib/site.ts` | **Every piece of business content** — address, the enquiry-form options (`enquiryServices`), the artist profile (`artist`), services, packages, FAQs, areas. Edit here, not in components. |
 | `lib/reviews.ts` | The real Google reviews, verbatim, plus the profile's rating and count. Drives the reviews section and the Review/AggregateRating schema. |
 | `lib/photos.ts` | What is in each photograph, plus each page's keyword phrase. Alt text is composed from the two, so no alt string repeats anywhere on the site. |
 | `lib/og.tsx` | The 1200×630 Open Graph card every page's `opengraph-image.tsx` renders. |
@@ -49,14 +49,14 @@ Set once in `:root` in `app/globals.css`:
 - White paper with barely-there warm bands (`--cream #FFFBF8`) so white stays the page colour
 - **One orange, site-wide: `--orange #DB5209`.** Flat, never a multi-hue gradient. It is the only thing that reads as clickable. Deepened from the original `#FF6600` so white label text clears 4:1 contrast instead of 2.9:1.
 - **Exactly two CTA styles.** `.btn` is solid orange with white text; `.btn--light` is white with a plum hairline. There is no third variant.
-- **Buttons are text-only, with one exception: WhatsApp.** Any CTA that opens a `wa.me` chat carries the WhatsApp mark (`<WaMark />`) — white/mono on the orange primary, full green brand mark on the white secondary. Every other button is words only.
+- **Buttons are text-only.** No icons inside CTAs. Every booking button links to the enquiry form at `#book`; there are no call or WhatsApp buttons anywhere.
 - **Dark surfaces are plum, not black** (`--plum #33172A` → `--plum-deep #24101D`, gradient in `--grad-ink`). Used on the top bar, marquee, Why panel, Gold package card, booking band and footer. Plum keeps the warmth that pairs with orange; black went flat and cheap next to it.
 - Gradients are reserved for the plum panels. The hero's orange glow is deliberately faint (11% / 6% alpha) so the background reads as white.
 - Signature shape: the **arch** (`border-radius: 300px 300px 26px 26px`) used on the hero portrait, the services image and parts of the portfolio wall — this is what keeps the site from looking like every other bridal template.
 - Section 18 of `globals.css` is a dedicated **phone layout layer** (`max-width: 620px`). It is deliberately dense: two reason cards, two stat tiles, two packages, two process steps and two portfolio columns per row, and services become compact horizontal cards (thumbnail left, copy right) so four fit on screen instead of one.
 - Fonts: **Poppins** (headings, weights 500/600/700) + **Inter** (body, variable) — two of the most widely used Google fonts, picked for plain readability. Loaded via `next/font`, so they are self-hosted with no layout shift and no runtime request to Google.
 - Logo: the client's circular mark (cream disc, flowing orange `S`, bindi and sparkle) is inlined in `components/BrandMark.tsx` so the header paints with no extra request. The **favicon is a deliberately different lockup** (`app/icon.svg`) — a solid orange disc with a white `S`, because the dashed ring, bindi and sparkle all vanish below ~24px.
-- Icons: **lucide-react**, routed through `components/Icon.tsx`. The one exception is `components/PlatformLogos.tsx` — the real WhatsApp, Google and Justdial marks, used only in the credibility section where a generic glyph would defeat the purpose. Green (`--grad-green`) is used for the hero checklist ticks; everything else clickable stays orange.
+- Icons: **lucide-react**, routed through `components/Icon.tsx`. The one exception is `components/PlatformLogos.tsx` — the real Google and Justdial marks, used only in the credibility section where a generic glyph would defeat the purpose. Green (`--grad-green`) is used for the hero checklist ticks; everything else clickable stays orange.
 
 ## Page order
 
@@ -74,7 +74,33 @@ Set once in `:root` in `app/globals.css`:
 12. Booking CTA band
 13. Footer with full NAP and the artist credit (the Services column was removed — the nav already links to it)
 
-Sticky header, floating WhatsApp/Instagram/Call buttons on desktop. On phones those float buttons are hidden (they covered the copy) — the sticky Call / Book My Date bar covers both actions instead.
+Sticky header, floating Enquire/Instagram buttons on desktop. On phones those float buttons are hidden (they covered the copy) — a sticky "Check My Date" bar jumps to the form instead.
+
+## Contact policy: form only
+
+**The site publishes no phone number and no WhatsApp link.** Every booking CTA (header, hero, packages, floating buttons, mobile bar, booking band, footer) is a plain link to `#book`, and `components/EnquiryModal.tsx` — mounted once in `app/layout.tsx` — catches those clicks and opens the enquiry form (`components/EnquiryForm.tsx`) as a pop-up: a centred card on desktop, a bottom sheet on phones. Package buttons carry `data-package="Gold"` etc. so the form opens with that package selected, and any link ending in `#book` opens the pop-up on load. To add a new CTA, link it to `bookHref` (or give any element `data-enquire`). Do not reintroduce `tel:` or `wa.me` links, a `telephone` in JSON-LD, or phone numbers in `llms.txt`.
+
+### How a submission reaches the Google Sheet
+
+```
+EnquiryForm (pop-up) ──POST /api/enquiry──▶ app/api/enquiry/route.ts ──▶ Apps Script web app ──▶ "Enquiries" tab
+```
+
+- `app/api/enquiry/route.ts` validates the fields, normalises Indian mobiles to `+91 98765 43210`, drops bots (hidden honeypot field, sub-2.5s submissions), rate-limits to 5 enquiries per IP per 10 minutes, and rejects cross-site posts.
+- It forwards the row to a Google Apps Script web app with a shared secret. The script URL and secret live only in server env vars, so nobody can write to the sheet from the browser.
+- `scripts/google-sheet-enquiries.gs` appends the row (Received at, Name, Mobile, Event date, Package type, Page, Came from, Status=New), stores anything formula-like as plain text, and can optionally email the studio on every enquiry (`NOTIFY_EMAIL`).
+- A successful submit fires a GA4 `generate_lead` event — mark it as a key event in GA4 to count bookings per page.
+
+### Setup (once)
+
+1. Create a Google Sheet in the studio's Google account.
+2. **Extensions → Apps Script**, paste in `scripts/google-sheet-enquiries.gs`, set `SECRET` to a long random string (and `NOTIFY_EMAIL` if wanted), save.
+3. Run the `setup` function once and approve Google's permission prompt (it is your own script, on your own sheet).
+4. **Deploy → New deployment → Web app**, *Execute as: Me*, *Who has access: Anyone*. Copy the `/exec` URL.
+5. Railway → Variables: `GOOGLE_SHEETS_WEBHOOK_URL` = that URL, `GOOGLE_SHEETS_WEBHOOK_SECRET` = the same secret. Redeploy.
+6. Submit a test enquiry on the live site and check the row appears.
+
+Until both variables are set the form shows "Enquiries are temporarily unavailable" and nothing is saved — set them **before** deploying this change. After editing the script, publish it via *Deploy → Manage deployments → Edit → New version*; saving alone does not update the live web app.
 
 ## The SEO silo
 
@@ -198,4 +224,4 @@ Search the codebase for `TODO(client)`. Specifically:
 13. **Landing-page phasing.** All 21 clusters are live. If you would rather launch gradually, the highest-value ones are `south-indian-bridal-hairstyles`, `tamil-bridal-makeup`, `hd-bridal-makeup` and `bridal-makeup-price` — the rest can be held back by removing them from their pillar's array in `lib/pages/`.
 14. **Madisar page.** `/chennai/madisar-saree-draping/` assumes Iyer *and* Iyengar madisar are genuinely offered. If not, delete the page and fold the content into `bridal-saree-draping` rather than leaving a thin page live.
 15. **Higher-resolution photos.** Ask the photographer for the originals — the WhatsApp copies cap hero sharpness (see the Performance note above).
-16. **Instagram glyph.** lucide 1.x ships no Instagram mark, so the floating Instagram button uses `Aperture` as a stand-in. WhatsApp, Google and Justdial all use their real marks (`components/PlatformLogos.tsx`); an Instagram SVG can be added there the same way if you want it.
+16. **Instagram glyph.** lucide 1.x ships no Instagram mark, so the floating Instagram button uses `Aperture` as a stand-in. Google and Justdial use their real marks (`components/PlatformLogos.tsx`); an Instagram SVG can be added there the same way if you want it.

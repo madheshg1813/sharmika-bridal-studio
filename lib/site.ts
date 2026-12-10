@@ -15,16 +15,13 @@ export const site = {
   locale: "en_IN",
 } as const;
 
+/**
+ * Contact policy: every enquiry goes through the booking form (#book, rendered
+ * by components/EnquiryForm.tsx on every page) and lands in the studio's Google
+ * Sheet. The site deliberately publishes NO phone number and NO WhatsApp link —
+ * do not add them back to components, copy, JSON-LD or llms.txt.
+ */
 export const contact = {
-  // phones[0] is the primary line — it drives the top bar, header, hero CTA,
-  // floating call button, mobile bar and the order of the JSON-LD telephone list.
-  phones: [
-    { display: "+91 73389 44679", tel: "+917338944679" },
-    { display: "+91 90031 16040", tel: "+919003116040" },
-  ],
-  whatsapp: "919003116040",
-  whatsappMessage:
-    "Hi Shaarmika's Bridal Studio! I'd like to check your availability and bridal package details.",
   // Transcribed from the Google Business Profile. This must stay character-for-
   // character identical to the address on Google and on Justdial — inconsistent
   // NAP (name/address/phone) across listings is one of the things that most
@@ -64,10 +61,26 @@ export const analytics = {
   ga4: "G-9HRGD7SXRE",
 } as const;
 
-export const waLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
-  contact.whatsappMessage,
-)}`;
-export const telLink = `tel:${contact.phones[0].tel}`;
+/** In-page anchor of the enquiry form. Every booking CTA on the site points here. */
+export const bookHref = "#book";
+
+/**
+ * Options for the "What are you booking?" field. Package buttons preselect one
+ * of these via `data-package` (see components/EnquiryForm.tsx), so the first
+ * three must keep the `<Tier> package` shape.
+ */
+export const enquiryServices = [
+  "Silver package (₹7,999)",
+  "Gold package (₹9,999)",
+  "Platinum package (₹14,999)",
+  "Bridal makeup only",
+  "Engagement / reception makeup",
+  "Party, baby shower or function makeup",
+  "Hairstyling / jadai alangaram",
+  "Saree or lehenga draping",
+  "Groom or family makeup",
+  "Not sure yet — please advise",
+] as const;
 
 /* ------------------------------------------------------------------ */
 /* The artist                                                          */
@@ -338,7 +351,7 @@ export const portfolio: Shot[] = [
 export const steps = [
   {
     title: "Tell us the date",
-    text: "WhatsApp your wedding date, venue and ceremony timing. We confirm availability the same day and hold the slot for 48 hours.",
+    text: "Fill in the enquiry form with your wedding date, venue and ceremony timing. We confirm availability the same day and hold the slot for 48 hours.",
   },
   {
     title: "Trial & look planning",
@@ -392,7 +405,7 @@ export const faqs = [
   },
   {
     q: "How far in advance should I book?",
-    a: "For peak muhurtham dates between January and March, three to six months ahead is safest. Off-season dates are often available within a few weeks. Message us with your date on WhatsApp and we will tell you honestly whether the slot is free.",
+    a: "For peak muhurtham dates between January and March, three to six months ahead is safest. Off-season dates are often available within a few weeks. Send your date through the enquiry form and we will tell you honestly whether the slot is free.",
   },
   {
     q: "Do you also do makeup for the groom and family?",
@@ -426,7 +439,7 @@ export const marqueeItems = [
 ];
 
 export type IconName =
-  | "star" | "check" | "phone" | "whatsapp" | "instagram" | "arrow"
+  | "star" | "check" | "instagram" | "arrow"
   | "pin" | "clock" | "sparkle" | "user" | "van" | "drop"
   | "palette" | "rupee" | "google" | "calendar"
   | "menu" | "close" | "chevron";

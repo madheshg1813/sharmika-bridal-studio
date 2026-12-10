@@ -140,7 +140,7 @@ export const pricingPages: PageInput[] = [
       },
       {
         q: "How much advance is needed to hold a date?",
-        a: "An advance holds your date and is agreed when you book, along with the balance schedule. Both are confirmed in writing on WhatsApp so there is a record you can refer back to.",
+        a: "An advance holds your date and is agreed when you book, along with the balance schedule. Both are confirmed in writing so there is a record you can refer back to.",
       },
     ],
     related: [

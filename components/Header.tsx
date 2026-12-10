@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react";
 import BrandMark from "./BrandMark";
 import Icon from "./Icon";
-import { WaMark } from "./PlatformLogos";
 import { navTree } from "@/lib/pages";
-import { contact, site, waLink } from "@/lib/site";
+import { bookHref, contact, site } from "@/lib/site";
 
 const menu = navTree();
 
@@ -42,10 +41,7 @@ export default function Header() {
             Free trial included with Gold &amp; Platinum packages
           </p>
           <div className="topbar-links">
-            <a href={`tel:${contact.phones[0].tel}`}>
-              <Icon name="phone" />
-              {contact.phones[0].display}
-            </a>
+            <a href={bookHref}>Send an enquiry</a>
             <a href={contact.social.instagram} target="_blank" rel="noopener noreferrer">
               <Icon name="instagram" />
               <span className="sr-only">Instagram</span>
@@ -119,24 +115,13 @@ export default function Header() {
               </span>
             </div>
 
-            <a
-              className="btn btn--sm nav-only-cta"
-              href={waLink}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <WaMark mono />
-              Book on WhatsApp
+            <a className="btn btn--sm nav-only-cta" href={bookHref} onClick={closeAll}>
+              Check My Date
             </a>
           </nav>
 
           <div className="hdr-cta">
-            <a className="hdr-call" href={`tel:${contact.phones[0].tel}`}>
-              <Icon name="phone" />
-              {contact.phones[0].display}
-            </a>
-            <a className="btn btn--sm" href={waLink} target="_blank" rel="noopener noreferrer">
-              <WaMark mono />
+            <a className="btn btn--sm" href={bookHref}>
               Check My Date
             </a>
           </div>

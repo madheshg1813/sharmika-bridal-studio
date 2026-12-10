@@ -16,7 +16,7 @@ function line(p: { slug: string; nav: string; description: string }) {
 }
 
 export function GET() {
-  const { address, phones, whatsapp, social } = contact;
+  const { address, social } = contact;
 
   const body = `# ${site.name}
 
@@ -28,9 +28,8 @@ export function GET() {
 - Location: ${address.street}, ${address.locality}, ${address.city}, ${address.region} ${address.postalCode}
 - Service area: Chennai city — Kundrathur, Porur, Poonamallee, Mangadu, Tambaram, Chromepet, Guindy, Velachery, Anna Nagar and surrounding areas
 - Lead artist: ${artist.name} — ${artist.role}, ${artist.credential}, ${artist.experience} of experience
-- Phone: ${phones.map((p) => p.display).join(" / ")}
-- WhatsApp: +${whatsapp}
-- Bookings: on-location by default — home, wedding hall, mandapam or hotel room
+- Enquiries and bookings: only through the enquiry form at ${site.url}/#book (there is no public phone or WhatsApp line) — the studio replies the same day
+- Service model: on-location by default — home, wedding hall, mandapam or hotel room
 - Languages: Tamil, English
 
 ## Services

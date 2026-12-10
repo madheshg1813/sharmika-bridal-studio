@@ -1,11 +1,10 @@
 "use client";
 
-import { WaMark } from "./PlatformLogos";
 import { useState } from "react";
 import Image from "next/image";
 import Icon from "./Icon";
 import Reveal from "./Reveal";
-import { services, waLink } from "@/lib/site";
+import { bookHref, services } from "@/lib/site";
 
 export default function Services() {
   const [active, setActive] = useState(0);
@@ -75,9 +74,8 @@ export default function Services() {
               and what is not.
             </span>
           </p>
-          <a className="btn" href={waLink} target="_blank" rel="noopener noreferrer">
-            <WaMark mono />
-            Ask on WhatsApp
+          <a className="btn" href={bookHref}>
+            Send an Enquiry
           </a>
         </Reveal>
       </div>

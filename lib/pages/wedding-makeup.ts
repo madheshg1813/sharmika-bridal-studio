@@ -278,7 +278,7 @@ export const weddingMakeupPages: PageInput[] = [
       },
       {
         q: "Can I book engagement makeup at short notice?",
-        a: "Often, yes. Engagements are less concentrated in peak muhurtham dates than weddings, so short-notice slots are more likely. Send us the date on WhatsApp and we will confirm the same day.",
+        a: "Often, yes. Engagements are less concentrated in peak muhurtham dates than weddings, so short-notice slots are more likely. Send us the date through the enquiry form and we will confirm the same day.",
       },
     ],
     related: ["reception-makeup-artist", "natural-bridal-makeup"],
@@ -471,7 +471,7 @@ export const weddingMakeupPages: PageInput[] = [
       {
         icon: "clock",
         title: "Short notice is fine",
-        text: "Party bookings do not compete with muhurtham dates, so same-week slots are often available. Message us and we will answer the same day.",
+        text: "Party bookings do not compete with muhurtham dates, so same-week slots are often available. Send an enquiry and we will answer the same day.",
       },
       {
         icon: "van",
@@ -520,7 +520,7 @@ export const weddingMakeupPages: PageInput[] = [
     faqs: [
       {
         q: "How much does party makeup cost in Chennai?",
-        a: "Party and function makeup is priced per person and depends on the look, the hairstyling and how many people are booking together. Send us the occasion and the date on WhatsApp and you will have a firm quote the same day.",
+        a: "Party and function makeup is priced per person and depends on the look, the hairstyling and how many people are booking together. Send us the occasion and the date through the enquiry form and you will have a firm quote the same day.",
       },
       {
         q: "How long does party makeup take?",
@@ -659,7 +659,7 @@ export const weddingMakeupPages: PageInput[] = [
       },
       {
         q: "How much does baby shower makeup cost in Chennai?",
-        a: "Valaikappu and seemantham looks are quoted per person and include makeup, hairstyling and saree draping. Send us the date and the function on WhatsApp and you will have a firm price the same day.",
+        a: "Valaikappu and seemantham looks are quoted per person and include makeup, hairstyling and saree draping. Send us the date and the function through the enquiry form and you will have a firm price the same day.",
       },
       {
         q: "Can you drape a saree over a baby bump?",
@@ -925,7 +925,7 @@ export const weddingMakeupPages: PageInput[] = [
     faqs: [
       {
         q: "How much does wedding guest makeup cost in Chennai?",
-        a: "Guest makeup is priced per person and sits well below bridal package pricing. Message us with the function and date and you will have a firm quote the same day — there is no obligation.",
+        a: "Guest makeup is priced per person and sits well below bridal package pricing. Send an enquiry with the function and date and you will have a firm quote the same day — there is no obligation.",
       },
       {
         q: "How long does guest makeup take?",

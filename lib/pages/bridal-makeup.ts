@@ -136,7 +136,7 @@ export const bridalMakeupPages: PageInput[] = [
       },
       {
         q: "How far in advance should I book a bridal makeup artist?",
-        a: "For peak muhurtham dates between January and March, three to six months ahead is safest. Off-season dates are often available within a few weeks. Send your date on WhatsApp and we will tell you honestly whether the slot is free.",
+        a: "For peak muhurtham dates between January and March, three to six months ahead is safest. Off-season dates are often available within a few weeks. Send your date through the enquiry form and we will tell you honestly whether the slot is free.",
       },
       {
         q: "Do you do makeup for the family and the groom too?",

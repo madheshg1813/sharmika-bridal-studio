@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Poppins } from "next/font/google";
 import Analytics from "@/components/Analytics";
+import EnquiryModal from "@/components/EnquiryModal";
 import { aggregateRatingSchema, reviewSchema } from "@/lib/reviews";
 import { artist, contact, site } from "@/lib/site";
 import "./globals.css";
@@ -93,6 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        <EnquiryModal />
         <Analytics />
       </body>
     </html>
@@ -104,7 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 /* ------------------------------------------------------------------ */
 
 function structuredData() {
-  const { address, geo, phones, whatsapp, social } = contact;
+  const { address, geo, social } = contact;
   const businessId = `${site.url}/#business`;
 
   return {
@@ -130,22 +132,28 @@ function structuredData() {
           url: `${site.url}/img/logo-full.png`,
           caption: site.name,
         },
-        telephone: phones.map((p) => p.tel),
+        // No telephone on purpose: every enquiry goes through the booking form.
         contactPoint: [
           {
             "@type": "ContactPoint",
             contactType: "reservations",
-            telephone: phones[0].tel,
+            url: `${site.url}/#book`,
             availableLanguage: ["Tamil", "English"],
             areaServed: "IN",
           },
-          {
-            "@type": "ContactPoint",
-            contactType: "customer support",
-            url: `https://wa.me/${whatsapp}`,
-            availableLanguage: ["Tamil", "English"],
-          },
         ],
+        potentialAction: {
+          "@type": "ReserveAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${site.url}/#book`,
+            actionPlatform: [
+              "https://schema.org/DesktopWebPlatform",
+              "https://schema.org/MobileWebPlatform",
+            ],
+          },
+          result: { "@type": "Reservation", name: "Bridal makeup booking enquiry" },
+        },
         founder: { "@id": `${site.url}/#artist` },
         employee: { "@id": `${site.url}/#artist` },
         knowsLanguage: ["ta", "en-IN"],

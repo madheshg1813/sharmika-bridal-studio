@@ -1,15 +1,8 @@
-import { GoogleLogo, JustdialLogo, WaMark } from "./PlatformLogos";
+import { GoogleLogo, JustdialLogo } from "./PlatformLogos";
 import { Fragment } from "react";
 import Image from "next/image";
 import Icon, { Stars } from "./Icon";
-import {
-  contact,
-  heroPlatforms,
-  heroPoints,
-  heroProof,
-  telLink,
-  waLink,
-} from "@/lib/site";
+import { bookHref, contact, heroPlatforms, heroPoints, heroProof } from "@/lib/site";
 
 const platformLogo: Record<string, React.ReactNode> = {
   google: <GoogleLogo />,
@@ -57,12 +50,11 @@ export default function Hero() {
           </ul>
 
           <div className="btn-row">
-            <a className="btn" href={waLink} target="_blank" rel="noopener noreferrer">
-              <WaMark mono />
+            <a className="btn" href={bookHref}>
               Book Appointment
             </a>
-            <a className="btn btn--light" href={telLink}>
-              Call {contact.phones[0].display}
+            <a className="btn btn--light" href="#packages">
+              View Packages
             </a>
           </div>
 

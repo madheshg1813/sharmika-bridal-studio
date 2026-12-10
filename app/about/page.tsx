@@ -7,8 +7,7 @@ import Header from "@/components/Header";
 import Reviews from "@/components/Reviews";
 import Icon from "@/components/Icon";
 import Reveal from "@/components/Reveal";
-import { WaMark } from "@/components/PlatformLogos";
-import { artist, contact, site, stats, waLink } from "@/lib/site";
+import { artist, bookHref, contact, site, stats } from "@/lib/site";
 
 const description = `Meet ${artist.name}, founder of ${site.name} in ${contact.address.locality}, Chennai — a certified makeup artist with ${artist.experience} styling brides on location.`;
 
@@ -90,8 +89,7 @@ export default function AboutPage() {
                 {/* TODO(client): swap this monogram for a portrait of Thulasi. */}
                 Every trial and every wedding morning is run by Thulasi herself.
               </p>
-              <a className="btn" href={waLink} target="_blank" rel="noopener noreferrer">
-                <WaMark mono />
+              <a className="btn" href={bookHref}>
                 Talk to Thulasi
               </a>
             </Reveal>

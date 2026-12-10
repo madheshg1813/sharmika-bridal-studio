@@ -1,8 +1,7 @@
-import { WaMark } from "./PlatformLogos";
 import Image from "next/image";
 import Icon from "./Icon";
 import Reveal from "./Reveal";
-import { artist, reasons, stats, waLink } from "@/lib/site";
+import { artist, bookHref, reasons, stats } from "@/lib/site";
 
 export default function WhyChoose() {
   return (
@@ -27,8 +26,7 @@ export default function WhyChoose() {
             </blockquote>
 
             <div className="btn-row">
-              <a className="btn" href={waLink} target="_blank" rel="noopener noreferrer">
-                <WaMark mono />
+              <a className="btn" href={bookHref}>
                 Free Consultation
               </a>
               <a className="btn btn--light" href="/about">

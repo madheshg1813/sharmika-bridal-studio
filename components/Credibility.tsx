@@ -18,7 +18,7 @@ const platforms = [
     logo: <JustdialLogo />,
     name: "Justdial",
     label: "Listed since 2025",
-    text: "Our full service listing, contact details and enquiry history on Justdial.",
+    text: "Our full service listing and ratings on Justdial.",
     cta: "View our Justdial listing",
     href: contact.social.justdial,
   },
